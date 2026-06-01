@@ -25,6 +25,10 @@ services:
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/entitlements
       PORT: 3000
       NODE_ENV: production
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run dev
     depends_on:
       postgres:
         condition: service_healthy
