@@ -58,7 +58,7 @@ async function processCarrierUser(userId: string) {
   }
 }
 
-async function markCarrierActive(userId: string) {
+export async function markCarrierActive(userId: string) {
   await pool.query(
     `
     UPDATE entitlement_sources
@@ -73,7 +73,7 @@ async function markCarrierActive(userId: string) {
   );
 }
 
-async function markCarrierInactive(userId: string) {
+export async function markCarrierInactive(userId: string) {
   await pool.query(
     `
     UPDATE entitlement_sources
