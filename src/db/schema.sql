@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS entitlement_sources (
     expires_at TIMESTAMPTZ,
     reason TEXT,
     last_event_time_ms BIGINT,
+    -- locked_at TIMESTAMPTZ,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     UNIQUE (user_id, source)
 );
@@ -34,6 +35,8 @@ CREATE INDEX IF NOT EXISTS idx_entitlement_sources_user ON entitlement_sources (
 
 CREATE INDEX IF NOT EXISTS idx_entitlement_sources_source ON entitlement_sources (source);
 
+ALTER TABLE entitlement_sources
+ADD COLUMN IF NOT EXISTS locked_at TIMESTAMPTZ;
 -- ==================================
 -- CANONICAL ENTITLEMENT
 -- ==================================
