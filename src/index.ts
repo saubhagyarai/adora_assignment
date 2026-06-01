@@ -8,6 +8,7 @@ import { carrierMockRouter } from "./mock/carrier";
 import { startCarrierPoller } from "./workers/carrierPoller";
 import { webhookMarketplaceRouter } from "./routes/webhookMarketplace";
 import { entitlementRouter } from "./routes/entitlement";
+import { startNotificationSender } from "./workers/notificationSender";
 
 const app = express();
 app.use(express.json());
@@ -28,6 +29,8 @@ const PORT = process.env.PORT || 3000;
 async function main() {
   await runMigrations();
   startCarrierPoller();
+  startNotificationSender();
+
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
 

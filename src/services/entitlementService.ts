@@ -1,4 +1,5 @@
 import { pool } from "../db/client";
+import { scheduleExpirationNotification } from "./notificationService";
 
 const PRIORITY = ["STORE", "CARRIER", "MARKETPLACE"];
 
@@ -73,5 +74,10 @@ export async function recalculateEntitlement(userId: string) {
         last_changed_at = NOW()
     `,
     [userId, active, source, expiresAt, reason],
+  );
+
+  await scheduleExpirationNotification(
+    userId,
+    expiresAt ? new Date(expiresAt) : null,
   );
 }

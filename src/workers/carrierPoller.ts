@@ -1,5 +1,6 @@
 import cron from "node-cron";
 import { pool } from "../db/client";
+import { recalculateEntitlement } from "../services/entitlementService";
 
 export function startCarrierPoller() {
   //   cron.schedule("*/5 * * * * *", async () => {
@@ -71,6 +72,8 @@ export async function markCarrierActive(userId: string) {
     `,
     [userId],
   );
+
+  await recalculateEntitlement(userId);
 }
 
 export async function markCarrierInactive(userId: string) {
@@ -86,4 +89,5 @@ export async function markCarrierInactive(userId: string) {
     `,
     [userId],
   );
+  await recalculateEntitlement(userId);
 }
