@@ -1,12 +1,19 @@
-import express from 'express';
-import dotenv from 'dotenv';
+import express from "express";
+import dotenv from "dotenv";
 dotenv.config();
 
-import { runMigrations } from './db/migrate';
+import { runMigrations } from "./db/migrate";
+import { webhookStoreRouter } from "./routes/webhookStore";
 
 const app = express();
 app.use(express.json());
 
+// Routes
+app.use("/webhooks/store", webhookStoreRouter);
+
+app.get("/", (req, res) => {
+  res.send("API Running");
+});
 
 const PORT = process.env.PORT || 3000;
 
