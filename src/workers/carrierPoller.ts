@@ -2,8 +2,8 @@ import cron from "node-cron";
 import { pool } from "../db/client";
 
 export function startCarrierPoller() {
-  cron.schedule("*/5 * * * * *", async () => {
-    //   cron.schedule("*/5 * * * *", async () => {
+  //   cron.schedule("*/5 * * * * *", async () => {
+  cron.schedule("*/5 * * * *", async () => {
     console.log("Carrier poller running");
 
     const client = await pool.connect();
