@@ -7,6 +7,7 @@ import { webhookStoreRouter } from "./routes/webhookStore";
 import { carrierMockRouter } from "./mock/carrier";
 import { startCarrierPoller } from "./workers/carrierPoller";
 import { webhookMarketplaceRouter } from "./routes/webhookMarketplace";
+import { entitlementRouter } from "./routes/entitlement";
 
 const app = express();
 app.use(express.json());
@@ -15,6 +16,7 @@ app.use(express.json());
 app.use("/webhooks/store", webhookStoreRouter);
 app.use("/mock", carrierMockRouter);
 app.use("/webhooks/marketplace", webhookMarketplaceRouter);
+app.use("/users", entitlementRouter);
 
 // Health check endpoint
 app.get("/health", (req, res) => {
