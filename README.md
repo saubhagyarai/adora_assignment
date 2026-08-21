@@ -1,4 +1,4 @@
-# Adora株式会社 (Premium Entitlement Reconciler)
+# Premium Entitlement Reconciler
 
 ## Overview
 
@@ -400,16 +400,4 @@ Implemented tests cover:
 - Marketplace revoke behavior
 - Notification scheduling
 
----
 
-## If I Had Another Week
-
-- Add API versioning
-- Host dev environment on a server with CI/CD
-- Work on database migration library/tool
-- Add structured logging
-
-## Author
-
-Rai Saubhagya
-raisaubhagya@gmail.com
